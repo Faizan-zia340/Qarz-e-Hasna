@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paper & ink — a working ledger, not a marketing gradient */
+  --color-paper: #efe9db;
+  --color-paper-light: #f8f5ec;
+  --color-ink: #1c2b22;
+  --color-ink-soft: #45543c;
+
+  /* Trust green — the core brand color */
+  --color-green-950: #0f2a1c;
+  --color-green-900: #143c27;
+  --color-green-800: #1c5636;
+  --color-green-700: #226b41;
+  --color-green-600: #2c8250;
+  --color-green-100: #dbe8dd;
+  --color-green-50: #eef4ee;
+
+  /* Brass — the stamp / seal accent, used sparingly */
+  --color-brass-700: #8a6220;
+  --color-brass-600: #a97b2c;
+  --color-brass-500: #c69642;
+  --color-brass-100: #f1e3c6;
+
+  /* Muted brick — errors, deliberately not a saturated red */
+  --color-brick-700: #7a3226;
+  --color-brick-600: #96402f;
+  --color-brick-100: #f1ddd6;
+
+  --font-display: "Fraunces", "Iowan Old Style", ui-serif, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(28, 43, 34, 0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* An entry number, like a hand-written ledger line item */
+  .ledger-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brass-700);
+  }
+
+  /* Perforated ticket edge, used on the application slip */
+  .ticket {
+    position: relative;
+    background: var(--color-paper-light);
+    border: 1px solid rgba(28, 43, 34, 0.15);
+  }
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: var(--color-paper);
+    border: 1px solid rgba(28, 43, 34, 0.15);
+    border-radius: 9999px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before {
+    left: -11px;
+  }
+  .ticket::after {
+    right: -11px;
+  }
+
+  .stamp {
+    font-family: var(--font-display);
+    border: 2px solid var(--color-brick-700);
+    color: var(--color-brick-700);
+    transform: rotate(-6deg);
+  }
+}

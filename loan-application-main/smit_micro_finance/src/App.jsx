@@ -1,0 +1,42 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Landingpage from "./pages/Landingpage";
+import AdminDashboard from "./pages/AdminDashboard";
+import Login from "./pages/Loginpage";
+import Registration from "./pages/Registerpage";
+import LoanApplication from "./pages/LoanApplication";
+import MyApplications from "./pages/MyApplications";
+import NotFound from "./pages/NotFound";
+
+const router = createBrowserRouter([
+  { path: "/", element: <Landingpage /> },
+  {
+    path: "/admin",
+    element: (
+      <ProtectedRoute adminOnly>
+        <AdminDashboard />
+      </ProtectedRoute>
+    ),
+  },
+  { path: "/loan-application", element: <LoanApplication /> },
+  {
+    path: "/my-applications",
+    element: (
+      <ProtectedRoute>
+        <MyApplications />
+      </ProtectedRoute>
+    ),
+  },
+  { path: "/login", element: <Login /> },
+  { path: "/register", element: <Registration /> },
+  { path: "*", element: <NotFound /> },
+]);
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
+}

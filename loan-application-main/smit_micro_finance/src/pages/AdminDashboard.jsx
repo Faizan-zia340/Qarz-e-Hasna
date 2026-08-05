@@ -1,0 +1,136 @@
+import { useEffect, useState } from "react";
+import Layout from "../components/Layout";
+import { loanApi } from "../api/client";
+
+const STATUS_STYLES = {
+  pending: "bg-brass-100 text-brass-700 border-brass-500/30",
+  approved: "bg-green-100 text-green-800 border-green-700/30",
+  rejected: "bg-brick-100 text-brick-700 border-brick-700/30",
+};
+
+const AdminDashboard = () => {
+  const [loans, setLoans] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [updatingId, setUpdatingId] = useState(null);
+
+  const fetchLoans = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await loanApi.all();
+      setLoans(res.loans);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchLoans();
+  }, []);
+
+  const updateStatus = async (id, status) => {
+    setUpdatingId(id);
+    try {
+      await loanApi.updateStatus(id, status);
+      setLoans((prev) => prev.map((l) => (l._id === id ? { ...l, status } : l)));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const summary = {
+    total: loans.length,
+    pending: loans.filter((l) => l.status === "pending").length,
+    approved: loans.filter((l) => l.status === "approved").length,
+    rejected: loans.filter((l) => l.status === "rejected").length,
+  };
+
+  return (
+    <Layout>
+      <p className="ledger-tag mb-2">Administration</p>
+      <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">The full ledger</h1>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+        {[
+          ["Total entries", summary.total],
+          ["Pending", summary.pending],
+          ["Approved", summary.approved],
+          ["Rejected", summary.rejected],
+        ].map(([label, value]) => (
+          <div key={label} className="ticket rounded-sm p-4 text-center">
+            <p className="font-mono text-2xl font-semibold text-green-950">{value}</p>
+            <p className="ledger-tag mt-1">{label}</p>
+          </div>
+        ))}
+      </div>
+
+      {error && (
+        <p className="mb-6 p-4 bg-brick-100 text-brick-700 rounded-sm text-sm border border-brick-700/20">{error}</p>
+      )}
+
+      {loading ? (
+        <p className="text-ink-soft">Loading ledger entries…</p>
+      ) : loans.length === 0 ? (
+        <p className="text-ink-soft">No applications have been submitted yet.</p>
+      ) : (
+        <div className="overflow-x-auto border border-green-950/10 rounded-sm">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-green-950 text-white/80 font-mono text-xs uppercase tracking-wide">
+                <th className="text-left px-4 py-3">Token</th>
+                <th className="text-left px-4 py-3">Applicant</th>
+                <th className="text-left px-4 py-3">Category</th>
+                <th className="text-left px-4 py-3">Amount</th>
+                <th className="text-left px-4 py-3">Status</th>
+                <th className="text-left px-4 py-3">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-green-950/10">
+              {loans.map((loan) => (
+                <tr key={loan._id} className="hover:bg-green-50/60">
+                  <td className="px-4 py-3 font-mono text-green-800">{loan.token}</td>
+                  <td className="px-4 py-3">
+                    <p className="font-medium">{loan.user?.name}</p>
+                    <p className="text-xs text-ink-soft">{loan.user?.email}</p>
+                  </td>
+                  <td className="px-4 py-3">{loan.category}</td>
+                  <td className="px-4 py-3 font-mono">PKR {Number(loan.amount).toLocaleString()}</td>
+                  <td className="px-4 py-3">
+                    <span className={`px-2 py-1 rounded-sm text-xs font-semibold border ${STATUS_STYLES[loan.status]}`}>
+                      {loan.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex gap-2">
+                      <button
+                        disabled={loan.status === "approved" || updatingId === loan._id}
+                        onClick={() => updateStatus(loan._id, "approved")}
+                        className="px-3 py-1.5 text-xs font-semibold rounded-sm bg-green-800 text-white hover:bg-green-700 disabled:opacity-40 transition-colors"
+                      >
+                        Approve
+                      </button>
+                      <button
+                        disabled={loan.status === "rejected" || updatingId === loan._id}
+                        onClick={() => updateStatus(loan._id, "rejected")}
+                        className="px-3 py-1.5 text-xs font-semibold rounded-sm border border-brick-700 text-brick-700 hover:bg-brick-100 disabled:opacity-40 transition-colors"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Layout>
+  );
+};
+
+export default AdminDashboard;
