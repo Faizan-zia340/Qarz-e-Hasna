@@ -46,7 +46,7 @@ const Navbar = () => {
                   Admin
                 </Link>
               )}
-              <span className="px-2 font-mono text-xs text-white/60 hidden sm:inline">
+              <span className="px-2 font-mono text-xs text-white/75 hidden sm:inline">
                 {user?.name}
               </span>
               <button

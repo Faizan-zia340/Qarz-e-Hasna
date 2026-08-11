@@ -17,6 +17,7 @@
   --color-green-50: #eef4ee;
 
   /* Brass — the stamp / seal accent, used sparingly */
+  --color-brass-800: #6b4a18;
   --color-brass-700: #8a6220;
   --color-brass-600: #a97b2c;
   --color-brass-500: #c69642;
@@ -71,9 +72,10 @@
   .ledger-tag {
     font-family: var(--font-mono);
     font-size: 0.7rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-brass-700);
+    color: var(--color-brass-800, #6b4a18);
   }
 
   /* Perforated ticket edge, used on the application slip */

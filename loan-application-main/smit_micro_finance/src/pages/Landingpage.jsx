@@ -174,8 +174,9 @@ const LandingPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => handleCategoryClick(category)}
-              className="w-full text-left grid grid-cols-1 sm:grid-cols-[1.5fr_1fr_1fr_auto] gap-2 sm:gap-6 items-center py-5 px-2 hover:bg-green-50 transition-colors group"
+              className="w-full text-left grid grid-cols-1 sm:grid-cols-[1.5fr_1fr_1fr_auto] gap-2 sm:gap-6 items-center py-5 px-2 hover:bg-green-50 active:bg-green-100 transition-colors group"
             >
               <div>
                 <h4 className="font-display text-lg font-semibold text-green-950">{category.title}</h4>

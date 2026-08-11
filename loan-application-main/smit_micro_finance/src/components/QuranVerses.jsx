@@ -104,7 +104,7 @@ export default function QuranVerses() {
                 </p>
                 <p className="text-white/90 text-base sm:text-lg italic mb-3">&ldquo;{data.translation}&rdquo;</p>
                 <div className="flex items-center justify-center gap-3">
-                  <p className="font-mono text-xs tracking-wide text-white/50 uppercase">{current.label}</p>
+                  <p className="font-mono text-xs tracking-wide text-white/75 uppercase">{current.label}</p>
                   {data.audio && (
                     <>
                       <span className="text-white/30">&middot;</span>
@@ -125,7 +125,7 @@ export default function QuranVerses() {
                 </div>
               </>
             ) : (
-              <p className="text-white/50 text-sm font-mono">Loading verse…</p>
+              <p className="text-white/75 text-sm font-mono">Loading verse…</p>
             )}
           </motion.div>
         </AnimatePresence>
