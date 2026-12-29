@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import PropTypes from "prop-types";
 import Layout from "../components/Layout";
+import Logo from "../components/Logo";
 import { loanApi } from "../api/client";
 
 const STATUS_STYLES = {
@@ -115,8 +116,13 @@ const AdminDashboard = () => {
 
   return (
     <Layout>
-      <p className="ledger-tag mb-2">Administration</p>
-      <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">The full ledger</h1>
+      <div className="flex items-center gap-3 mb-8">
+        <Logo className="w-11 h-11 shrink-0" />
+        <div>
+          <p className="ledger-tag mb-1">Administration</p>
+          <h1 className="font-display text-3xl font-semibold text-green-950">The full ledger</h1>
+        </div>
+      </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
         {[

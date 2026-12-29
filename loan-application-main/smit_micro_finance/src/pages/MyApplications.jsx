@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "../components/Layout";
+import Logo from "../components/Logo";
 import { loanApi, authApi } from "../api/client";
 
 const STATUS_STYLES = {
@@ -46,8 +47,13 @@ export default function MyApplications() {
 
   return (
     <Layout>
-      <p className="ledger-tag mb-2">Your account</p>
-      <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">Dashboard</h1>
+      <div className="flex items-center gap-3 mb-8">
+        <Logo className="w-11 h-11 shrink-0" />
+        <div>
+          <p className="ledger-tag mb-1">Your account</p>
+          <h1 className="font-display text-3xl font-semibold text-green-950">Dashboard</h1>
+        </div>
+      </div>
 
       {error && <p className="mb-6 p-4 bg-brick-100 text-brick-700 rounded-sm text-sm border border-brick-700/20">{error}</p>}
       {loading ? <p className="text-ink-soft">Loading your dashboard…</p> : (

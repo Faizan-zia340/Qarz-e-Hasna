@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "../components/Layout";
+import Logo from "../components/Logo";
 import { authApi } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
@@ -76,6 +77,7 @@ const RegisterPage = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-md"
         >
+          <div className="flex justify-center mb-4"><Logo className="w-14 h-14" /></div>
           <p className="ledger-tag text-center mb-2">New account</p>
           <h2 className="font-display text-3xl font-semibold text-green-950 text-center mb-8">
             Open your ledger

@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Logo from "./Logo";
 
 const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -14,9 +15,7 @@ const Navbar = () => {
     <header className="bg-green-950 text-paper-light border-b-4 border-brass-500">
       <div className="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4">
         <Link to="/" className="flex items-center gap-3 group">
-          <span className="w-9 h-9 rounded-full border-2 border-brass-500 grid place-items-center text-brass-500 font-display font-semibold text-sm group-hover:bg-brass-500 group-hover:text-green-950 transition-colors">
-            QH
-          </span>
+<Logo className="w-10 h-10 shrink-0" dark />
           <span className="font-display text-xl sm:text-2xl font-semibold text-[#f8f5ec]">
             Qarz-e-Hasna
           </span>
