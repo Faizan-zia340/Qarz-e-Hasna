@@ -71,18 +71,15 @@ const LandingPage = () => {
       {/* Hero */}
       <section className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center pb-14">
         <div>
-          <motion.div
+          <motion.p
             initial="hidden"
             animate="show"
             custom={0}
             variants={fadeUp}
-            className="inline-flex items-center gap-2 bg-green-50 border border-green-800/15 rounded-full pl-2 pr-4 py-1.5 mb-6"
+            className="font-mono text-xs uppercase tracking-wide text-green-800 mb-6"
           >
-            <span className="w-6 h-6 rounded-full bg-brass-500 grid place-items-center text-green-950 text-xs font-bold">
-              ✓
-            </span>
-            <span className="text-sm font-medium text-green-800">0% interest, always</span>
-          </motion.div>
+            Ledger note: 0% interest, always
+          </motion.p>
 
           <motion.h1
             initial="hidden"
