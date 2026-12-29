@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f2a1c"/>
+  <rect y="600" width="1200" height="30" fill="#c69642"/>
+  <circle cx="160" cy="160" r="70" fill="none" stroke="#c69642" stroke-width="6"/>
+  <text x="160" y="178" font-family="Georgia, serif" font-size="54" fill="#c69642" text-anchor="middle">QH</text>
+  <text x="90" y="360" font-family="Georgia, serif" font-size="92" fill="#f8f5ec">Qarz-e-Hasna</text>
+  <text x="94" y="450" font-family="Arial, sans-serif" font-size="38" fill="#dbe8dd">Interest-free loans · 0% interest on every entry</text>
+</svg>

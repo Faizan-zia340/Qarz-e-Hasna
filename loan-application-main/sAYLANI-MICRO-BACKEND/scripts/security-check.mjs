@@ -4,6 +4,7 @@ const index = read("../index.js");
 const auth = read("../routers/Auth.mjs");
 const loans = read("../routers/loans.js");
 const security = read("../middleware/security.js");
+const view = read("../utils/loanView.js");
 const checks = [
   ["cors allowlist", index.includes("corsOptions()") && !index.includes("cors()")],
   ["body size limit", index.includes('limit: "32kb"')],
@@ -22,6 +23,10 @@ const checks = [
   ["nosql key guard", security.includes("startsWith(\"$\")")],
   ["honeypot", security.includes("website")],
   ["health degraded 503", index.includes("503")],
+  ["own loan only", loans.includes("canViewLoan(loan, req.user)")],
+  ["repayment admin only", loans.includes('"/:id/repayments", requireAuth, requireAdmin')],
+  ["cnic masked", view.includes("maskCnic") && auth.includes("maskCnic(user.cnic)")],
+  ["profile route auth", auth.includes('"/me", requireAuth')],
 ];
 let fail = 0;
 for (const [name, ok] of checks) {

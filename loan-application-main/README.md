@@ -14,7 +14,8 @@ Admins review, approve, or reject applications from a live dashboard backed by M
 - User registration & login with hashed passwords (bcrypt) and JWT-based sessions
 - Loan application form with category/subcategory selection, guarantor details, and validation
 - Auto-generated application token with a printable slip and QR code
-- Admin dashboard reading live application data from MongoDB, with approve/reject actions
+- User dashboard with profile (masked CNIC), pending/approved totals, remaining balance, next due date, application detail with timeline and repayment history
+- Admin dashboard reading live application data from MongoDB, with approve/reject actions and mark-repayment-paid recording
 - Rotating Quranic verses on riba (interest), with live text/translation from the Al Quran Cloud API
   and audio recitation
 - Animated, motion-driven UI (Framer Motion) throughout
@@ -92,9 +93,12 @@ Then log in on the site with that email and password to reach `/admin`.
 | POST   | `/api/auth/register`      | Create an account                     | —           |
 | POST   | `/api/auth/login`         | Log in, receive a JWT                 | —           |
 | POST   | `/api/loans`               | Submit a loan application             | User        |
-| GET    | `/api/loans/my`            | List the current user's applications  | User        |
+| GET    | `/api/auth/me`             | Own profile, CNIC masked              | User        |
+| GET    | `/api/loans/my`            | Own applications + dashboard summary  | User        |
+| GET    | `/api/loans/:id`           | Own application detail + timeline     | User/Admin  |
 | GET    | `/api/loans`                | List all applications                 | Admin       |
 | PUT    | `/api/loans/:id/status`     | Approve/reject an application         | Admin       |
+| POST   | `/api/loans/:id/repayments` | Mark a repayment as paid              | Admin       |
 | GET    | `/api/health`               | Service & database status             | —           |
 
 ## Known limitations / ideas for extension

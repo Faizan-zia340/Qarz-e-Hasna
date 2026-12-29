@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import PropTypes from "prop-types";
 import Layout from "../components/Layout";
 
 const pages = {
@@ -26,13 +27,29 @@ const pages = {
       ["If storage is blocked", "If your browser blocks local storage, login and protected pages such as the loan form may not work correctly."],
     ],
   },
+  terms: {
+    tag: "Terms of use",
+    title: "The terms behind every Qarz-e-Hasna loan",
+    intro: "These terms explain how accounts, loan applications and repayments work on this site. Please read them before you apply.",
+    sections: [
+      ["Who can apply", "You need an account with your own name, email address and CNIC to apply. Give correct details for yourself and your two guarantors, and only share guarantor details with their permission."],
+      ["Interest-free loans", "Qarz-e-Hasna loans carry no interest. The amount you repay is the amount approved for you, paid back in monthly instalments over the term agreed for your loan."],
+      ["Approval is not guaranteed", "Submitting an application does not guarantee approval. The review team checks each application and can approve or decline it. Your dashboard shows the current status of your applications."],
+      ["Repayments", "Pay each instalment by its due date through the office running this service. After payment is received, the office records it and it appears in your repayment history with your remaining balance and next due date."],
+      ["Your account", "Keep your password private. Activity under your account is treated as yours. Your dashboard shows only your own applications, and your CNIC is shown in masked form."],
+      ["Fair use", "Do not submit false information, apply in someone else's name, or try to access another person's account or applications. Accounts that misuse the service can be closed and applications declined."],
+      ["Changes", "These terms can be updated as the service changes. The version on this page is the one that applies when you use the site."],
+    ],
+  },
 };
 
 export default function LegalPage({ type }) {
   const page = pages[type];
-  const other = type === "privacy"
-    ? { to: "/cookies", label: "Cookies" }
-    : { to: "/privacy-policy", label: "Privacy Policy" };
+  const others = [
+    { to: "/privacy-policy", label: "Privacy Policy", key: "privacy" },
+    { to: "/cookies", label: "Cookies", key: "cookies" },
+    { to: "/terms", label: "Terms of Use", key: "terms" },
+  ].filter((l) => l.key !== type);
   useEffect(() => {
     document.title = `${page.tag} | Qarz-e-Hasna`;
   }, [page.tag]);
@@ -51,9 +68,13 @@ export default function LegalPage({ type }) {
           ))}
         </div>
         <p className="mt-12 text-sm text-ink-soft">
-          Read the <Link className="font-semibold text-green-800 underline" to={other.to}>{other.label}</Link> page.
+          Also read: {others.map((l, i) => (
+            <span key={l.key}>{i > 0 && " · "}<Link className="font-semibold text-green-800 underline" to={l.to}>{l.label}</Link></span>
+          ))}
         </p>
       </main>
     </Layout>
   );
 }
+
+LegalPage.propTypes = { type: PropTypes.oneOf(["privacy", "cookies", "terms"]).isRequired };

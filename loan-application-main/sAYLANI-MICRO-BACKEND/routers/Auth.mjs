@@ -4,6 +4,8 @@ import jwt from "jsonwebtoken";
 import { body, validationResult } from "express-validator";
 import User from "../models/User.js";
 import { rateLimit, botCheck, isDisposableEmail, cleanString } from "../middleware/security.js";
+import { requireAuth } from "../middleware/auth.js";
+import { maskCnic } from "../utils/loanView.js";
 
 const router = express.Router();
 
@@ -107,5 +109,18 @@ router.post(
     }
   }
 );
+
+// Own profile only, CNIC masked, password never included.
+router.get("/me", requireAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("name email cnic role createdAt").lean();
+    if (!user) return res.status(404).json({ message: "Account not found" });
+    res.status(200).json({
+      user: { id: user._id, name: user.name, email: user.email, cnic: maskCnic(user.cnic), role: user.role, createdAt: user.createdAt },
+    });
+  } catch (error) {
+    console.error(error); res.status(500).json({ message: "Server error" });
+  }
+});
 
 export default router;

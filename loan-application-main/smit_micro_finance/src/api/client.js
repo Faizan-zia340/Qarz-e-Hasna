@@ -27,6 +27,7 @@ async function request(path, { method = "GET", body, auth = false } = {}) {
 export const authApi = {
   register: (payload) => request("/auth/register", { method: "POST", body: payload }),
   login: (payload) => request("/auth/login", { method: "POST", body: payload }),
+  me: () => request("/auth/me", { auth: true }),
 };
 
 export const loanApi = {
@@ -35,4 +36,7 @@ export const loanApi = {
   all: () => request("/loans", { auth: true }),
   updateStatus: (id, status) =>
     request(`/loans/${id}/status`, { method: "PUT", body: { status }, auth: true }),
+  detail: (id) => request(`/loans/${id}`, { auth: true }),
+  markPaid: (id, amount, note) =>
+    request(`/loans/${id}/repayments`, { method: "POST", body: { amount, note }, auth: true }),
 };

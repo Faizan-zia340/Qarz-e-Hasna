@@ -33,10 +33,10 @@ const Navbar = () => {
           {isAuthenticated ? (
             <>
               <Link
-                to="/my-applications"
+                to="/dashboard"
                 className="px-4 py-2 text-[#f8f5ec] border border-white/20 rounded-sm hover:border-brass-500 hover:text-brass-500 transition-colors"
               >
-                My applications
+                Dashboard
               </Link>
               {user?.role === "admin" && (
                 <Link

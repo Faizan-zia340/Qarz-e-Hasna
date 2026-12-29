@@ -10,6 +10,7 @@ const Footer = () => {
         <nav className="flex items-center gap-5 text-xs font-semibold">
           <Link className="hover:text-white" to="/privacy-policy">Privacy Policy</Link>
           <Link className="hover:text-white" to="/cookies">Cookies</Link>
+          <Link className="hover:text-white" to="/terms">Terms</Link>
         </nav>
         <p className="font-mono text-xs tracking-wide text-brass-500">0% INTEREST ON EVERY ENTRY</p>
       </div>

@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import Loan from "../models/Loan.js";
 import { requireAuth, requireAdmin } from "../middleware/auth.js";
 import { rateLimit, botCheck, cleanString } from "../middleware/security.js";
+import { publicLoan, dashboardSummary, canViewLoan, repaymentSummary } from "../utils/loanView.js";
 
 const router = express.Router();
 
@@ -71,7 +72,7 @@ router.post(
         guarantors: cleanGuarantors,
         token: generateToken(),
       });
-      res.status(201).json({ message: "Loan application submitted successfully", loan });
+      res.status(201).json({ message: "Loan application submitted successfully", loan: publicLoan(loan) });
     } catch (error) {
       console.error(error);
       res.status(500).json({ message: "Server error" });
@@ -82,7 +83,7 @@ router.post(
 router.get("/my", requireAuth, async (req, res) => {
   try {
     const loans = await Loan.find({ user: req.user.id }).sort({ createdAt: -1 }).limit(50).lean();
-    res.status(200).json({ loans });
+    res.status(200).json({ loans: loans.map(publicLoan), summary: dashboardSummary(loans) });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
@@ -92,7 +93,7 @@ router.get("/my", requireAuth, async (req, res) => {
 router.get("/", requireAuth, requireAdmin, async (req, res) => {
   try {
     const loans = await Loan.find().populate("user", "name email cnic").sort({ createdAt: -1 }).limit(200).lean();
-    res.status(200).json({ loans });
+    res.status(200).json({ loans: loans.map(publicLoan) });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
@@ -108,9 +109,62 @@ router.put("/:id/status", requireAuth, requireAdmin, async (req, res) => {
     return res.status(400).json({ message: "Invalid status" });
   }
   try {
-    const loan = await Loan.findByIdAndUpdate(req.params.id, { status }, { new: true });
+    const loan = await Loan.findById(req.params.id);
     if (!loan) return res.status(404).json({ message: "Loan application not found" });
-    res.status(200).json({ message: "Status updated", loan });
+    if (loan.repayments.length && status !== "approved") {
+      return res.status(400).json({ message: "Repayments are recorded, so this loan must stay approved" });
+    }
+    if (loan.status !== status) {
+      loan.status = status;
+      if (status === "approved" && !loan.approvedAt) loan.approvedAt = new Date();
+      loan.statusHistory.push({ status, at: new Date(), by: req.user.id });
+      await loan.save();
+    }
+    res.status(200).json({ message: "Status updated", loan: publicLoan(loan) });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Own application only (admin may view any). Someone else's id returns 404, not a hint it exists.
+router.get("/:id", requireAuth, async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ message: "Invalid application id" });
+  }
+  try {
+    const loan = await Loan.findById(req.params.id).populate("user", "name email cnic").lean();
+    if (!canViewLoan(loan, req.user)) return res.status(404).json({ message: "Loan application not found" });
+    res.status(200).json({ loan: publicLoan(loan) });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// Admin records a repayment received offline. Users can only read their history.
+router.post("/:id/repayments", requireAuth, requireAdmin, async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ message: "Invalid application id" });
+  }
+  const amount = Number(req.body?.amount);
+  const note = cleanString(req.body?.note, 200);
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return res.status(400).json({ message: "Enter a repayment amount above 0" });
+  }
+  try {
+    const loan = await Loan.findById(req.params.id);
+    if (!loan) return res.status(404).json({ message: "Loan application not found" });
+    if (loan.status !== "approved") {
+      return res.status(400).json({ message: "Only an approved loan can receive repayments" });
+    }
+    const { remaining } = repaymentSummary(loan);
+    if (amount > remaining) {
+      return res.status(400).json({ message: `Amount is more than the remaining PKR ${remaining.toLocaleString()}` });
+    }
+    loan.repayments.push({ amount, note, markedBy: req.user.id, paidAt: new Date() });
+    await loan.save();
+    res.status(201).json({ message: "Repayment marked as paid", loan: publicLoan(loan) });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
