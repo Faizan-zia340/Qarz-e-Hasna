@@ -19,7 +19,14 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
-  { path: "/loan-application", element: <LoanApplication /> },
+  {
+    path: "/loan-application",
+    element: (
+      <ProtectedRoute>
+        <LoanApplication />
+      </ProtectedRoute>
+    ),
+  },
   {
     path: "/my-applications",
     element: (

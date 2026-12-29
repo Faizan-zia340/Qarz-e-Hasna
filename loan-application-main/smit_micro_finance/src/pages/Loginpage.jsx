@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "../components/Layout";
 import { authApi } from "../api/client";
@@ -12,7 +12,10 @@ const LoginPage = () => {
   const [website, setWebsite] = useState("");
   const startedAt = useRef(Date.now());
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
+  const notice = location.state?.notice;
+  const returnTo = location.state?.from;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -31,7 +34,7 @@ const LoginPage = () => {
     try {
       const data = await authApi.login({ ...formData, website, formStartedAt: startedAt.current });
       login(data.token, data.user);
-      navigate(data.user.role === "admin" ? "/admin" : "/");
+      navigate(data.user.role === "admin" ? "/admin" : returnTo || "/");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -54,6 +57,11 @@ const LoginPage = () => {
           </h2>
 
           <div className="ticket rounded-sm p-8 shadow-sm">
+            {notice && !error && (
+              <p className="text-brass-700 bg-brass-100 border border-brass-500/30 rounded-sm px-3 py-2 text-sm mb-5">
+                {notice}
+              </p>
+            )}
             {error && (
               <p className="text-brick-700 bg-brick-100 border border-brick-700/20 rounded-sm px-3 py-2 text-sm mb-5">
                 {error}

@@ -60,7 +60,13 @@ export default function LoanApplication() {
     setError("");
 
     if (!isAuthenticated) {
-      navigate("/login");
+      navigate("/login", {
+        replace: true,
+        state: {
+          from: "/loan-application",
+          notice: "Please log in first. The loan form cannot be submitted without an account.",
+        },
+      });
       return;
     }
 
