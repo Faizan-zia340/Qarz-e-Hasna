@@ -8,8 +8,12 @@ export function requireAuth(req, res, next) {
 
   const token = authHeader.split(" ")[1];
 
+  if (!process.env.JWT_SECRET) {
+    return res.status(500).json({ message: "Server is not configured" });
+  }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    if (!decoded.id || !["user", "admin"].includes(decoded.role)) throw new Error("bad token");
     req.user = decoded; // { id, role }
     next();
   } catch (error) {

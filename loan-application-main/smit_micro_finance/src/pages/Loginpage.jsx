@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "../components/Layout";
@@ -9,6 +9,8 @@ const LoginPage = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -27,7 +29,7 @@ const LoginPage = () => {
     setError("");
     setLoading(true);
     try {
-      const data = await authApi.login(formData);
+      const data = await authApi.login({ ...formData, website, formStartedAt: startedAt.current });
       login(data.token, data.user);
       navigate(data.user.role === "admin" ? "/admin" : "/");
     } catch (err) {
@@ -58,10 +60,11 @@ const LoginPage = () => {
               </p>
             )}
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />
               <div>
                 <label className="block text-sm font-semibold mb-1">Email address</label>
                 <input
-                  type="email"
+                  type="email" autoComplete="email"
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
@@ -72,7 +75,7 @@ const LoginPage = () => {
               <div>
                 <label className="block text-sm font-semibold mb-1">Password</label>
                 <input
-                  type="password"
+                  type="password" autoComplete="current-password"
                   name="password"
                   value={formData.password}
                   onChange={handleInputChange}

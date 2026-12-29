@@ -12,9 +12,10 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 const NAME = process.env.ADMIN_NAME || "Admin";
 const EMAIL = process.env.ADMIN_EMAIL || "admin@example.com";
 const CNIC = process.env.ADMIN_CNIC || "00000-0000000-0";
-const PASSWORD = process.env.ADMIN_PASSWORD || "admin123456";
+const PASSWORD = process.env.ADMIN_PASSWORD;
 
 async function run() {
+  if (!PASSWORD || PASSWORD.length < 12) { console.error("Set ADMIN_PASSWORD (12+ characters) in .env"); process.exit(1); }
   if (!process.env.MONGODBURI) {
     console.error("MONGODBURI is not set in .env");
     process.exit(1);

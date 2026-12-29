@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import Layout from "../components/Layout";
@@ -36,6 +36,8 @@ export default function LoanApplication() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [slip, setSlip] = useState(null);
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
 
   const selectedCategory = CATEGORIES.find((c) => c.title === data.category);
 
@@ -63,8 +65,8 @@ export default function LoanApplication() {
     }
 
     if (!data.category) return setError("Please select a loan category");
-    if (!data.amount || Number(data.amount) <= 0) return setError("Enter a valid loan amount");
-    if (!data.termYears || Number(data.termYears) <= 0) return setError("Enter a valid loan term");
+    if (!data.amount || Number(data.amount) <= 0 || Number(data.amount) > 1000000) return setError("Enter a loan amount up to PKR 10 lakh");
+    if (!data.termYears || Number(data.termYears) < 1 || Number(data.termYears) > 5) return setError("Loan term must be 1 to 5 years");
     if (!data.address) return setError("Address required");
     if (!validPhone(data.phone)) return setError("Enter valid phone (e.g. 03XXXXXXXXX)");
     for (const g of data.guarantors) {
@@ -83,6 +85,8 @@ export default function LoanApplication() {
         address: data.address,
         phone: data.phone,
         guarantors: data.guarantors,
+        website,
+        formStartedAt: startedAt.current,
       };
       const res = await loanApi.submit(payload);
       setSlip({
@@ -178,6 +182,7 @@ export default function LoanApplication() {
         )}
 
         <form onSubmit={onSubmit} className="ticket rounded-sm p-6 sm:p-8 space-y-8">
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={website} onChange={(e) => setWebsite(e.target.value)} />
           <div>
             <p className="ledger-tag mb-3">01 &middot; Category</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

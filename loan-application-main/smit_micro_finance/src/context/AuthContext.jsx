@@ -7,8 +7,13 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const stored = localStorage.getItem("user");
-    if (stored) setUser(JSON.parse(stored));
+    try {
+      const stored = localStorage.getItem("user");
+      const token = localStorage.getItem("token");
+      const payload = token ? JSON.parse(atob(token.split(".")[1])) : null;
+      if (stored && payload && payload.exp * 1000 > Date.now()) setUser(JSON.parse(stored));
+      else { localStorage.removeItem("user"); localStorage.removeItem("token"); }
+    } catch { localStorage.removeItem("user"); localStorage.removeItem("token"); }
   }, []);
 
   const login = (token, userData) => {

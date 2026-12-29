@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paper & ink — a working ledger, not a marketing gradient */
+  /* Paper & ink , a working ledger, not a marketing gradient */
   --color-paper: #efe9db;
   --color-paper-light: #f8f5ec;
   --color-ink: #1c2b22;
   --color-ink-soft: #45543c;
 
-  /* Trust green — the core brand color */
+  /* Trust green , the core brand color */
   --color-green-950: #0f2a1c;
   --color-green-900: #143c27;
   --color-green-800: #1c5636;
@@ -16,14 +16,14 @@
   --color-green-100: #dbe8dd;
   --color-green-50: #eef4ee;
 
-  /* Brass — the stamp / seal accent, used sparingly */
+  /* Brass , the stamp / seal accent, used sparingly */
   --color-brass-800: #6b4a18;
   --color-brass-700: #8a6220;
   --color-brass-600: #a97b2c;
   --color-brass-500: #c69642;
   --color-brass-100: #f1e3c6;
 
-  /* Muted brick — errors, deliberately not a saturated red */
+  /* Muted brick , errors, deliberately not a saturated red */
   --color-brick-700: #7a3226;
   --color-brick-600: #96402f;
   --color-brick-100: #f1ddd6;

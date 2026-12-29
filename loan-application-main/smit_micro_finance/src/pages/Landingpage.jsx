@@ -103,7 +103,7 @@ const LandingPage = () => {
             variants={fadeUp}
             className="text-ink-soft text-base sm:text-lg max-w-lg mb-8 leading-relaxed"
           >
-            Whether it&rsquo;s a wedding, a new roof, a shop, or a semester&rsquo;s fees &mdash; every
+            Whether it&rsquo;s a wedding, a new roof, a shop, or a semester&rsquo;s fees, every
             application here is opened on the same interest-free terms.
           </motion.p>
 
@@ -131,7 +131,7 @@ const LandingPage = () => {
           whileHover={{ rotate: 0, scale: 1.02 }}
           className="ticket rounded-sm shadow-md p-6 sm:p-8"
         >
-          <p className="ledger-tag mb-1">Sample entry</p>
+          <p className="ledger-tag mb-1">Example entry</p>
           <h3 className="font-display text-2xl text-green-950 mb-4">Business Startup Loan</h3>
           <dl className="font-mono text-sm space-y-2 text-ink-soft">
             <div className="flex justify-between border-b border-dashed border-ink/20 pb-2">
@@ -154,16 +154,16 @@ const LandingPage = () => {
         </motion.div>
       </section>
 
-      {/* Quranic verses on riba — rotating, with audio */}
+      {/* Quranic verses on riba, rotating, with audio */}
       <QuranVerses />
 
-      {/* Loan Categories — the ledger */}
+      {/* Loan categories, the ledger */}
       <section id="ledger" className="scroll-mt-24">
         <div className="flex items-baseline justify-between mb-8 border-b-2 border-green-950/10 pb-4">
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-green-950">
             The loan ledger
           </h2>
-          <p className="ledger-tag hidden sm:block">Tap an entry to estimate</p>
+          <p className="ledger-tag hidden sm:block">Select an entry to estimate</p>
         </div>
 
         <div className="divide-y divide-green-950/10 border-t border-b border-green-950/10">
@@ -310,6 +310,38 @@ const LandingPage = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <section className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          ["Open an account", "Register with your name, email and CNIC. Your applications stay in your own ledger."],
+          ["Submit the application", "Pick a category, add the amount and term, and give two guarantors."],
+          ["Visit the office", "You get a token slip with your appointment. Bring it to the microfinance office."],
+        ].map(([title, text], i) => (
+          <div key={title} className="ticket rounded-sm p-5">
+            <p className="ledger-tag mb-2">Step {i + 1}</p>
+            <h3 className="font-display text-lg font-semibold text-green-950 mb-2">{title}</h3>
+            <p className="text-sm text-ink-soft leading-relaxed">{text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mt-14 max-w-3xl">
+        <h2 className="font-display text-2xl font-semibold text-green-950 mb-5">Common questions</h2>
+        <div className="divide-y divide-green-950/10 border-t border-b border-green-950/10">
+          {[
+            ["Is there really no interest?", "Yes. You repay the amount you borrowed, split over the term. Nothing is added on top."],
+            ["What do I need to apply?", "An account, your address and phone number, and two guarantors with their CNIC details."],
+            ["How do I know my application status?", "Log in and open My applications. Each entry shows whether it is under review, approved or not approved."],
+          ].map(([q, a]) => (
+            <details key={q} className="py-4 group">
+              <summary className="font-semibold text-green-950 cursor-pointer list-none flex justify-between gap-4">
+                {q}<span className="text-brass-600 group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="text-sm text-ink-soft mt-2 leading-relaxed">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </Layout>
   );
 };

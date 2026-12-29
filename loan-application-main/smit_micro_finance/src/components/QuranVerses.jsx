@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Verses on riba (interest) — text & translation are fetched live from the
+// Verses on riba (interest) , text & translation are fetched live from the
 // Al Quran Cloud API so the Arabic and translation are always exact, rather
 // than being retyped by hand.
 const REFERENCES = [
@@ -55,7 +55,7 @@ export default function QuranVerses() {
     };
   }, []);
 
-  // Auto-rotate every 6 seconds — paused while a verse is being listened to
+  // Auto-rotate every 6 seconds , paused while a verse is being listened to
   useEffect(() => {
     if (playing) return;
     const timer = setInterval(() => {
@@ -86,7 +86,7 @@ export default function QuranVerses() {
       transition={{ duration: 0.7 }}
       className="relative bg-green-950 text-white rounded-sm px-6 sm:px-12 py-10 sm:py-14 mb-16 overflow-hidden"
     >
-      <div className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle_at_20%_20%,white,transparent_45%)]" />
+      <div className="absolute inset-0 opacity-[0.06] bg-white/5" />
 
       <div className="relative max-w-2xl mx-auto text-center min-h-[220px] flex flex-col justify-center">
         <AnimatePresence mode="wait">
