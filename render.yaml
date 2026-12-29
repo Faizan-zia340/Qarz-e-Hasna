@@ -1,0 +1,22 @@
+# Render blueprint for the Qarz-e-Hasna backend API.
+# Deploy: Render dashboard > New > Blueprint > pick this repo.
+# Secret values (MONGODBURI, JWT_SECRET) are entered in the Render
+# dashboard only. Never put real values in this file.
+services:
+  - type: web
+    name: qarz-e-hasna-api
+    runtime: node
+    plan: free
+    rootDir: loan-application-main/sAYLANI-MICRO-BACKEND
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MONGODBURI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://qarz-e-hasna.vercel.app,http://localhost:5173
