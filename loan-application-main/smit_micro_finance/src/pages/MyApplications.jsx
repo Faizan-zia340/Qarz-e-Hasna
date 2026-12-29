@@ -12,7 +12,7 @@ const STATUS_STYLES = {
 };
 const STATUS_LABEL = { pending: "Under review", approved: "Approved", rejected: "Not approved" };
 const pkr = (n) => `PKR ${Number(n || 0).toLocaleString()}`;
-const date = (d) => (d ? new Date(d).toLocaleDateString() : "—");
+const date = (d) => (d ? new Date(d).toLocaleDateString() : "-");
 
 export default function MyApplications() {
   const [loans, setLoans] = useState([]);

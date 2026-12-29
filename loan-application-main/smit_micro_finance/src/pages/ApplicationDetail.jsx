@@ -5,7 +5,7 @@ import { loanApi } from "../api/client";
 
 const STATUS_LABEL = { pending: "Under review", approved: "Approved", rejected: "Not approved" };
 const pkr = (n) => `PKR ${Number(n || 0).toLocaleString()}`;
-const date = (d) => (d ? new Date(d).toLocaleDateString() : "—");
+const date = (d) => (d ? new Date(d).toLocaleDateString() : "-");
 
 export default function ApplicationDetail() {
   const { id } = useParams();
@@ -31,7 +31,7 @@ export default function ApplicationDetail() {
         : loan && (
           <>
             <p className="ledger-tag mt-8 mb-2">{loan.token} · {STATUS_LABEL[loan.status]}</p>
-            <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">{loan.category}{loan.subcategory ? ` — ${loan.subcategory}` : ""}</h1>
+            <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">{loan.category}{loan.subcategory ? `: ${loan.subcategory}` : ""}</h1>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
               {[["Amount", pkr(loan.amount)], ["Term", `${loan.termYears} years`],
