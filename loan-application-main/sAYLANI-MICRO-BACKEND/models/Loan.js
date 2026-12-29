@@ -10,6 +10,22 @@ const guarantorSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: { type: String, enum: ["pending", "approved", "rejected"] },
+    at: { type: Date, default: Date.now },
+    by: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  { _id: false }
+);
+
+const repaymentSchema = new mongoose.Schema({
+  amount: { type: Number, required: true, min: 1 },
+  paidAt: { type: Date, default: Date.now },
+  note: { type: String, maxlength: 200 },
+  markedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+});
+
 const loanSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
@@ -20,12 +36,15 @@ const loanSchema = new mongoose.Schema(
     address: { type: String, required: true },
     phone: { type: String, required: true },
     guarantors: { type: [guarantorSchema], required: true },
-    token: { type: String, required: true, unique: true },
+    token: { type: String, required: true },
     status: {
       type: String,
       enum: ["pending", "approved", "rejected"],
       default: "pending",
     },
+    approvedAt: { type: Date },
+    statusHistory: { type: [statusHistorySchema], default: [] },
+    repayments: { type: [repaymentSchema], default: [] },
   },
   { timestamps: true }
 );

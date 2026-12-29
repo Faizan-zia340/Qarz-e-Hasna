@@ -6,15 +6,16 @@ Admins review, approve, or reject applications from a live dashboard backed by M
 
 ## Tech stack
 
-**Frontend** — React 18, Vite, React Router v7, Tailwind CSS v4, Framer Motion, `qrcode.react`
-**Backend** — Node.js, Express, MongoDB (Mongoose), JWT authentication, bcrypt, express-validator
+**Frontend**: React 18, Vite, React Router v7, Tailwind CSS v4, Framer Motion, `qrcode.react`
+**Backend**: Node.js, Express, MongoDB (Mongoose), JWT authentication, bcrypt, express-validator
 
 ## Features
 
 - User registration & login with hashed passwords (bcrypt) and JWT-based sessions
 - Loan application form with category/subcategory selection, guarantor details, and validation
 - Auto-generated application token with a printable slip and QR code
-- Admin dashboard reading live application data from MongoDB, with approve/reject actions
+- User dashboard with profile (masked CNIC), pending/approved totals, remaining balance, next due date, application detail with timeline and repayment history
+- Admin dashboard reading live application data from MongoDB, with approve/reject actions and mark-repayment-paid recording
 - Rotating Quranic verses on riba (interest), with live text/translation from the Al Quran Cloud API
   and audio recitation
 - Animated, motion-driven UI (Framer Motion) throughout
@@ -46,7 +47,7 @@ You need a MongoDB connection string. The quickest option is a free
 
 1. Create a free cluster and a database user.
 2. Allow network access from your IP (or `0.0.0.0/0` for local development).
-3. Copy the connection string — it looks like
+3. Copy the connection string: it looks like
    `mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/qarz_e_hasna`.
 
 Alternatively, install MongoDB locally and use `mongodb://localhost:27017/qarz_e_hasna`.
@@ -75,7 +76,7 @@ npm run dev              # starts on http://localhost:5173
 ### 4. Create an admin user
 
 New registrations default to the `user` role. Instead of editing the database by hand, run the seed
-script — it reads `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_CNIC` / `ADMIN_PASSWORD` from your `.env`
+script: it reads `ADMIN_NAME` / `ADMIN_EMAIL` / `ADMIN_CNIC` / `ADMIN_PASSWORD` from your `.env`
 (or falls back to defaults) and creates the account, or promotes it if it already exists:
 
 ```bash
@@ -89,13 +90,16 @@ Then log in on the site with that email and password to reach `/admin`.
 
 | Method | Route                    | Description                          | Auth        |
 |--------|---------------------------|---------------------------------------|-------------|
-| POST   | `/api/auth/register`      | Create an account                     | —           |
-| POST   | `/api/auth/login`         | Log in, receive a JWT                 | —           |
+| POST   | `/api/auth/register`      | Create an account                     |:           |
+| POST   | `/api/auth/login`         | Log in, receive a JWT                 |:           |
 | POST   | `/api/loans`               | Submit a loan application             | User        |
-| GET    | `/api/loans/my`            | List the current user's applications  | User        |
+| GET    | `/api/auth/me`             | Own profile, CNIC masked              | User        |
+| GET    | `/api/loans/my`            | Own applications + dashboard summary  | User        |
+| GET    | `/api/loans/:id`           | Own application detail + timeline     | User/Admin  |
 | GET    | `/api/loans`                | List all applications                 | Admin       |
 | PUT    | `/api/loans/:id/status`     | Approve/reject an application         | Admin       |
-| GET    | `/api/health`               | Service & database status             | —           |
+| POST   | `/api/loans/:id/repayments` | Mark a repayment as paid              | Admin       |
+| GET    | `/api/health`               | Service & database status             |:           |
 
 ## Known limitations / ideas for extension
 

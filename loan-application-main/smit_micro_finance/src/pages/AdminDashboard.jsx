@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import PropTypes from "prop-types";
 import Layout from "../components/Layout";
+import Logo from "../components/Logo";
 import { loanApi } from "../api/client";
 
 const STATUS_STYLES = {
@@ -15,6 +16,8 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
+  const [payAmounts, setPayAmounts] = useState({});
+  const [notice, setNotice] = useState("");
 
   const fetchLoans = async () => {
     setLoading(true);
@@ -45,6 +48,18 @@ const AdminDashboard = () => {
     }
   };
 
+  const markPaid = async (loan) => {
+    const amount = Number(payAmounts[loan._id] || loan.summary?.nextDueAmount);
+    if (!amount || amount <= 0) return setError("Enter a repayment amount above 0");
+    setUpdatingId(loan._id); setError(""); setNotice("");
+    try {
+      const res = await loanApi.markPaid(loan._id, amount);
+      setLoans((prev) => prev.map((l) => (l._id === loan._id ? { ...l, ...res.loan, user: l.user } : l)));
+      setPayAmounts((prev) => ({ ...prev, [loan._id]: "" }));
+      setNotice(`Repayment marked paid for ${loan.token}. Remaining PKR ${Number(res.loan.summary.remaining).toLocaleString()}.`);
+    } catch (err) { setError(err.message); } finally { setUpdatingId(null); }
+  };
+
   const summary = {
     total: loans.length,
     pending: loans.filter((l) => l.status === "pending").length,
@@ -70,6 +85,23 @@ const AdminDashboard = () => {
       >
         Reject
       </motion.button>
+      {loan.status === "approved" && loan.summary?.remaining > 0 && (
+        <span className="flex items-center gap-2 flex-wrap">
+          <input type="number" min="1" inputMode="numeric" aria-label={`Repayment amount for ${loan.token}`}
+            placeholder={String(loan.summary.nextDueAmount || "")}
+            value={payAmounts[loan._id] || ""}
+            onChange={(e) => setPayAmounts((prev) => ({ ...prev, [loan._id]: e.target.value }))}
+            className="w-28 px-2 py-1.5 text-xs border border-ink/20 rounded-sm bg-white" />
+          <button disabled={updatingId === loan._id} onClick={() => markPaid(loan)}
+            className="px-3 py-1.5 text-xs font-semibold rounded-sm bg-brass-500 text-green-950 hover:bg-brass-600 disabled:opacity-40 transition-colors">
+            Mark paid
+          </button>
+          <span className="font-mono text-[11px] text-ink-soft">Remaining PKR {Number(loan.summary.remaining).toLocaleString()}</span>
+        </span>
+      )}
+      {loan.status === "approved" && loan.summary?.remaining === 0 && (
+        <span className="font-mono text-[11px] text-green-800 font-semibold">Fully repaid</span>
+      )}
     </div>
   );
 
@@ -77,13 +109,20 @@ const AdminDashboard = () => {
     loan: PropTypes.shape({
       _id: PropTypes.string.isRequired,
       status: PropTypes.string.isRequired,
+      token: PropTypes.string,
+      summary: PropTypes.shape({ remaining: PropTypes.number, nextDueAmount: PropTypes.number }),
     }).isRequired,
   };
 
   return (
     <Layout>
-      <p className="ledger-tag mb-2">Administration</p>
-      <h1 className="font-display text-3xl font-semibold text-green-950 mb-8">The full ledger</h1>
+      <div className="flex items-center gap-3 mb-8">
+        <Logo className="w-11 h-11 shrink-0" />
+        <div>
+          <p className="ledger-tag mb-1">Administration</p>
+          <h1 className="font-display text-3xl font-semibold text-green-950">The full ledger</h1>
+        </div>
+      </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
         {[
@@ -99,6 +138,9 @@ const AdminDashboard = () => {
         ))}
       </div>
 
+      {notice && (
+        <p className="mb-6 p-4 bg-green-100 text-green-800 rounded-sm text-sm border border-green-700/20">{notice}</p>
+      )}
       {error && (
         <p className="mb-6 p-4 bg-brick-100 text-brick-700 rounded-sm text-sm border border-brick-700/20">{error}</p>
       )}
