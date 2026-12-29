@@ -8,6 +8,7 @@ import Registration from "./pages/Registerpage";
 import LoanApplication from "./pages/LoanApplication";
 import MyApplications from "./pages/MyApplications";
 import NotFound from "./pages/NotFound";
+import LegalPage from "./pages/LegalPage";
 
 const router = createBrowserRouter([
   { path: "/", element: <Landingpage /> },
@@ -37,6 +38,9 @@ const router = createBrowserRouter([
   },
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Registration /> },
+  { path: "/privacy-policy", element: <LegalPage type="privacy" /> },
+  { path: "/cookies", element: <LegalPage type="cookies" /> },
+  { path: "/404", element: <NotFound /> },
   { path: "*", element: <NotFound /> },
 ]);
 
