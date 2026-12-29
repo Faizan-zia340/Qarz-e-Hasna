@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, ScrollRestoration } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Landingpage from "./pages/Landingpage";
@@ -10,7 +10,19 @@ import MyApplications from "./pages/MyApplications";
 import NotFound from "./pages/NotFound";
 import LegalPage from "./pages/LegalPage";
 
+function Root() {
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  );
+}
+
 const router = createBrowserRouter([
+  {
+    element: <Root />,
+    children: [
   { path: "/", element: <Landingpage /> },
   {
     path: "/admin",
@@ -42,6 +54,8 @@ const router = createBrowserRouter([
   { path: "/cookies", element: <LegalPage type="cookies" /> },
   { path: "/404", element: <NotFound /> },
   { path: "*", element: <NotFound /> },
+    ],
+  },
 ]);
 
 export default function App() {

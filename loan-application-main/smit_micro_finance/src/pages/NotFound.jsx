@@ -1,7 +1,11 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 
 export default function NotFound() {
+  useEffect(() => {
+    document.title = "404 Page Not Found | Qarz-e-Hasna";
+  }, []);
   return (
     <Layout>
       <div className="text-center py-20">

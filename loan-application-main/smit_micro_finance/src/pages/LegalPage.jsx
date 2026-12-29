@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 
@@ -29,6 +30,12 @@ const pages = {
 
 export default function LegalPage({ type }) {
   const page = pages[type];
+  const other = type === "privacy"
+    ? { to: "/cookies", label: "Cookies" }
+    : { to: "/privacy-policy", label: "Privacy Policy" };
+  useEffect(() => {
+    document.title = `${page.tag} | Qarz-e-Hasna`;
+  }, [page.tag]);
   return (
     <Layout>
       <main className="max-w-3xl mx-auto py-14 px-1">
@@ -44,7 +51,7 @@ export default function LegalPage({ type }) {
           ))}
         </div>
         <p className="mt-12 text-sm text-ink-soft">
-          Read the <Link className="font-semibold text-green-800 underline" to="/privacy-policy">Privacy Policy</Link> and <Link className="font-semibold text-green-800 underline" to="/cookies">Cookies</Link> pages.
+          Read the <Link className="font-semibold text-green-800 underline" to={other.to}>{other.label}</Link> page.
         </p>
       </main>
     </Layout>
